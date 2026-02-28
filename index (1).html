@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<!-- Anti-Zoom for V18 -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>--͟͞͞Ꮶᴀɴʜꫝ፝֟፝ - V1.0 PERMANENT</title>
+
+<!-- Firebase REMOVED - replaced with permanent key -->
+
+<style>
+:root {
+  --neon-green: #00ff00;
+  --dark-green: #003300;
+  --bg-black: #050505;
+  --success: #00ff95;
+  --error: #ff3131;
+  --gold: #ffd700;
+}
+
+* { 
+    margin: 0; padding: 0; box-sizing: border-box; 
+    font-family: 'Segoe UI', sans-serif; 
+    user-select: none; -webkit-tap-highlight-color: transparent;
+}
+
+/* Perfect Full Screen Fit V18 */
+html, body { 
+    width: 100%; height: 100dvh;
+    background: var(--bg-black); overflow: hidden; 
+    position: fixed;
+}
+
+iframe { 
+    width: 100vw; height: 100dvh; 
+    border: none; outline: none; display: block;
+}
+
+/* Login Screen V18 */
+.login-screen {
+  position: fixed; inset: 0; 
+  background: radial-gradient(circle at center, #001a00 0%, #000 100%);
+  display: flex; justify-content: center; align-items: center; z-index: 10000;
+}
+.login-box {
+  background: rgba(255, 255, 255, 0.03); padding: 40px 30px; border-radius: 24px;
+  border: 1px solid rgba(0, 255, 0, 0.3); text-align: center; width: 320px;
+  backdrop-filter: blur(15px); box-shadow: 0 0 25px rgba(0, 255, 0, 0.2);
+}
+
+.input-group input {
+width: 100%; padding: 15px; margin-top: 25px; border-radius: 12px;
+  border: 1px solid rgba(0, 255, 0, 0.5); background: rgba(0, 0, 0, 0.4); color: #fff;
+  text-align: center; font-size: 16px; outline: none;
+}
+.primary-btn {
+  width: 100%; padding: 14px; margin-top: 25px; 
+  background: linear-gradient(135deg, var(--dark-green), var(--neon-green));
+  border: none; font-weight: bold; cursor: pointer; border-radius: 12px; color: black;
+  text-transform: uppercase; letter-spacing: 1px;
+}
+
+/* --- ULTRA SMOOTH OVERLAY V18 --- */
+.signal-overlay {
+  position: fixed; top: 15%; right: 10px; width: 260px; /* Widened slightly for extra column */
+  background: rgba(0, 0, 0, 0.95); border: 1.5px solid var(--neon-green);
+  border-radius: 15px; padding: 12px; z-index: 9999;
+  box-shadow: 0 0 25px rgba(0, 255, 0, 0.4); backdrop-filter: blur(12px);
+  will-change: transform; touch-action: none;
+}
+
+.overlay-header {
+  display: flex; justify-content: space-between; align-items: center;
+  border-bottom: 1.5px solid rgba(0, 255, 0, 0.4); padding-bottom: 8px; margin-bottom: 10px;
+}
+.overlay-header h3 { color: var(--neon-green); font-size: 13px; font-weight: 900; letter-spacing: 1px; }
+.key-timer { font-size: 11px; color: #ffeb3b; font-family: 'Courier New', monospace; font-weight: bold; }
+
+.current-signal { text-align: center; margin-bottom: 12px; }
+.p-id { font-size: 11px; color: #aaa; margin-bottom: 4px; font-weight: bold; }
+.signal-value { font-size: 34px; font-weight: 900; margin: 5px 0; transition: transform 0.2s; }
+
+/* Level System Style */
+.level-badge {
+    font-size: 12px;
+    background: #222;
+    border: 1px solid var(--neon-green);
+    color: var(--neon-green);
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-weight: 900;
+    margin-bottom: 5px;
+    display: inline-block;
+    box-shadow: 0 0 5px var(--neon-green);
+}
+.level-safe { color: var(--success); border-color: var(--success); box-shadow: 0 0 5px var(--success); }
+.level-risky { color: var(--gold); border-color: var(--gold); box-shadow: 0 0 5px var(--gold); }
+.level-high { color: var(--error); border-color: var(--error); box-shadow: 0 0 5px var(--error); }
+
+.ai-status { font-size: 10px; color: var(--gold); border: 1px dashed var(--gold); padding: 4px 8px; border-radius: 4px; display: inline-block; font-weight: bold; }
+
+.signal-big { color: var(--error); text-shadow: 0 0 15px var(--error); }
+.signal-small { color: var(--success); text-shadow: 0 0 15px var(--success); }
+
+/* --- ENHANCED HISTORY PANEL V18 --- */
+.history-panel { 
+    max-height: 130px; overflow-y: auto; font-size: 10px; 
+    background: rgba(255,255,255,0.05); border-radius: 10px; margin-top: 10px;
+    border: 1px solid #333;
+}
+.history-panel::-webkit-scrollbar { width: 4px; }
+.history-panel::-webkit-scrollbar-thumb { background: var(--neon-green); border-radius: 10px; }
+
+table { width: 100%; border-collapse: collapse; color: #eee; }
+thead { position: sticky; top: 0; background: #111; z-index: 10; font-size: 10px; color: #888; }
+th, td { padding: 8px 4px; border-bottom: 1px solid #222; text-align: center; }
+
+.telegram-btn {
+  display: block; text-align: center; padding: 10px; background: linear-gradient(90deg, #004400, #00ff00);
+  color: #000; text-decoration: none; border-radius: 10px; font-weight: 900; font-size: 11px; margin-top: 10px;
+  box-shadow: 0 0 10px rgba(0,255,0,0.3);
+}
+
+/* V18 FULL SCREEN ANIMATIONS */
+#fullAnim {
+    position: fixed; inset: 0; z-index: 11000; display: none;
+    justify-content: center; align-items: center; background: rgba(0,0,0,0.85);
+    backdrop-filter: blur(12px); flex-direction: column;
+}
+.anim-title { font-size: 60px; font-weight: 900; text-transform: uppercase; letter-spacing: 6px; }
+.anim-win { color: var(--success); text-shadow: 0 0 40px var(--success); animation: zoomV18 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+.anim-loss { color: var(--error); text-shadow: 0 0 40px var(--error); animation: shakeV18 0.5s ease-in-out; }
+
+@keyframes zoomV18 { from { transform: scale(0.3); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes shakeV18 { 0%,100%{transform:translateX(0)} 20%{transform:translateX(-15px)} 60%{transform:translateX(15px)} }
+
+.minimized-bubble {
+  position: fixed; bottom: 30px; right: 20px; width: 50px; height: 50px;
+  background: var(--neon-green); border-radius: 50%; display: flex;
+  align-items: center; justify-content: center; font-weight: 900; z-index: 9998; color: black;
+  box-shadow: 0 0 15px var(--neon-green);
+}
+</style>
+<link rel="me" href="https://www.blogger.com/profile/00977154687956866945">
+<meta name="google-adsense-platform-account" content="ca-host-pub-1556223355139109">
+<meta name="google-adsense-platform-domain" content="blogspot.com">
+</head>
+<body oncontextmenu="return false;">
+
+<iframe src="https://www.dmwin0.com/#/register?invitationCode=128255379390"></iframe>
+
+<!-- Animation Notification -->
+<div id="fullAnim">
+    <div id="animMsg" class="anim-title">WINNER</div>
+    <p style="color:white; font-size:14px; margin-top:10px; letter-spacing:5px; font-weight: 900;">KANHA PREMIUM</p>
+</div>
+
+<!-- V18 Login Section (Permanent Key = VERSION X) -->
+<div class="login-screen" id="login">
+  <div class="login-box">
+    <h2 style="color:var(--neon-green); letter-spacing: 2px;">KANHA</h2>
+    <p style="font-size:10px; color:#888; letter-spacing: 3px; margin-top: 5px;">PERMANENT KEY SYSTEM</p>
+    <div class="input-group"><input type="text" id="loginKey" placeholder="ENTER ACCESS KEY"></div>
+    <button class="primary-btn" onclick="validateKey()">LOGIN</button>
+    <div id="loginErr" style="color:var(--error); font-size:11px; margin-top:15px; font-weight:bold;"></div>
+  </div>
+</div>
+
+<!-- Main V18 Overlay UI -->
+<div class="signal-overlay" id="overlay" style="display:none">
+  <div class="overlay-header">
+    <h3>-͟͞͞Ꮶᴀɴʜꫝ፝֟፝V1.0 PERM</h3>
+    <div class="key-timer" id="keyExpiryText">PERMANENT</div>
+  </div>
+  
+  <div class="current-signal">
+    <div class="p-id" id="pID">PERIOD: Loading...</div>
+    <!-- Level Indicator -->
+    <div id="lvlBadge" class="level-badge level-safe">LEVEL 1</div>
+    <div class="signal-value" id="signal">WAITING...</div>
+    <div class="ai-status" id="pOpps">WAIT...</div>
+  </div>
+  
+  <div class="history-panel">
+    <table>
+        <thead>
+            <tr>
+                <th>PRD</th>
+                <th>LVL</th>
+                <th>PRED</th>
+                <th>OPP</th> <!-- New Column for Opposite Numbers -->
+                <th>RES</th>
+            </tr>
+        </thead>
+        <tbody id="logs"></tbody>
+    </table>
+  </div>
+  
+  <!-- UPDATED TELEGRAM LINK -->
+  <a href="https://t.me/+kRVlNNeA6FRjNjQ1" target="_blank" class="telegram-btn">OFFICIAL TELEGRAM</a>
+  <button onclick="minimize()" style="width:100%; margin-top:8px; background:transparent; color:#666; border:none; font-size:10px; cursor:pointer; font-weight: bold;">MINIMIZE PANEL</button>
+</div>
+
+<div class="minimized-bubble" id="bubble" style="display:none" onclick="restore()">V18</div>
+
+<!-- Audio Assets -->
+<audio id="winSound" src="https://assets.mixkit.co/active_storage/sfx/2018/2018-preview.mp3"></audio>
+<audio id="lossSound" src="https://assets.mixkit.co/active_storage/sfx/2019/2019-preview.mp3"></audio>
+
+<script>
+// Firebase REMOVED - using permanent key "VERSION X"
+
+class SDDModzV18 {
+  constructor() {
+    this.expiryTime = null; // not used but kept for compatibility
+    this.lastId = null;
+    this.savedPrediction = null;
+    this.savedOpps = [];
+    this.currentLevel = 1; // Start at Level 1
+    this.permanentKey = "VERSION X"; // Permanent key as requested
+    this.initDrag();
+    this.checkPersistentLogin(); // checks localStorage
+    this.startTimerLoop(); // for UI consistency (no countdown)
+  }
+
+  getHWID() {
+    let id = localStorage.getItem('sdd_hwid_v18');
+    if(!id) {
+        id = 'V1.0-' + Math.random().toString(36).substr(2, 9).toUpperCase();
+        localStorage.setItem('sdd_hwid_v18', id);
+    }
+    return id;
+  }
+
+  // No Firebase validation, just compare with permanent key "VERSION X"
+  validateKey() {
+    const key = document.getElementById('loginKey').value.trim();
+    const err = document.getElementById('loginErr');
+    if(!key) return;
+
+    err.innerText = "VERIFYING PERMANENT KEY...";
+
+    // Permanent key check
+    if (key === this.permanentKey) {
+        // Success - store in localStorage for persistence
+        localStorage.setItem('sdd_perm_v18', 'active');
+        this.showPanel();
+        err.innerText = ""; // clear error
+    } else {
+        err.innerText = "INVALID KEY! USE: VERSION X";
+    }
+  }
+
+  checkPersistentLogin() {
+    const isLogged = localStorage.getItem('sdd_perm_v18');
+    if (isLogged === 'active') {
+      // No expiry, just show panel
+      this.showPanel();
+    }
+  }
+
+  showPanel() {
+    document.getElementById('login').style.display = 'none';
+    document.getElementById('overlay').style.display = 'block';
+    this.startRealSync();
+  }
+
+  startTimerLoop() {
+    // No expiry timer, just show permanent text
+    setInterval(() => {
+      document.getElementById('keyExpiryText').innerText = "PERMANENT";
+    }, 1000);
+  }
+
+  triggerAnim(isWin) {
+    const box = document.getElementById('fullAnim');
+    const msg = document.getElementById('animMsg');
+    msg.innerText = isWin ? "WINNER 🏆" : "LEVEL UP ☠️";
+    msg.className = "anim-title " + (isWin ? "anim-win" : "anim-loss");
+    box.style.display = "flex";
+    try {
+        if(isWin) document.getElementById('winSound').play(); 
+        else document.getElementById('lossSound').play();
+    } catch(e) {}
+    setTimeout(() => { box.style.display = "none"; }, 2500);
+  }
+
+  updateLevelUI() {
+    const badge = document.getElementById('lvlBadge');
+    badge.innerText = "LEVEL " + this.currentLevel;
+    
+    badge.className = "level-badge"; // reset
+    if(this.currentLevel === 1) badge.classList.add("level-safe");
+    else if(this.currentLevel === 2) badge.classList.add("level-risky");
+    else badge.classList.add("level-high");
+  }
+
+  async startRealSync() {
+    setInterval(async () => {
+      try {
+        const res = await fetch('https://draw.ar-lottery01.com/WinGo/WinGo_1M/GetHistoryIssuePage.json');
+        const json = await res.json();
+        const latest = json.data.list[0];
+
+        // Logic executes only when a new result comes in
+        if(this.lastId !== latest.issueNumber) {
+            const num = parseInt(latest.number);
+            const size = num >= 5 ? "BIG" : "SMALL";
+            
+            // Check Previous Result
+            if(this.lastId) {
+                const isWin = (this.savedPrediction === size) || this.savedOpps.includes(num);
+                
+                // SAVE ACTUAL LEVEL FOR HISTORY BEFORE RESETTING
+                const actualLevel = this.currentLevel;
+
+                // --- V18 LEVEL LOGIC FIX ---
+                if (isWin) {
+                    this.triggerAnim(true);
+                    this.currentLevel = 1; // Reset to safe
+                } else {
+                    this.triggerAnim(false);
+                    this.currentLevel++; 
+                    if(this.currentLevel > 3) this.currentLevel = 1; // Loop back after 3
+                }
+                
+                // --- HISTORY UPDATE WITH OPPOSITE NUMBERS ---
+                const row = `<tr>
+                    <td>${latest.issueNumber.slice(-3)}</td>
+                    <td style="font-weight:bold; color:var(--gold)">L${actualLevel}</td>
+                    <td style="color:${this.savedPrediction === 'BIG' ? 'var(--error)' : 'var(--success)'}">${this.savedPrediction}</td>
+                    <td style="font-size:9px; color:#aaa; font-weight:bold;">${this.savedOpps.join(",")}</td>
+                    <td style="color:${isWin?'var(--success)':'var(--error)'}; font-weight:bold;">${isWin?'WIN':'LOSS'}</td>
+                </tr>`;
+                document.getElementById('logs').insertAdjacentHTML('afterbegin', row);
+            }
+
+            this.lastId = latest.issueNumber;
+
+            // --- V18 PREDICTION POWER ENGINE ---
+            let nextPred = "";
+            const lastResult = parseInt(latest.number) >= 5 ? "BIG" : "SMALL";
+
+            if (this.currentLevel === 1) {
+                // LEVEL 1: Trend Following (Pattern Analysis)
+                const last5 = json.data.list.slice(0, 5).map(x => parseInt(x.number) >= 5 ? "BIG" : "SMALL");
+                const bigCount = last5.filter(x => x === "BIG").length;
+                nextPred = bigCount > 2 ? "BIG" : "SMALL";
+            } else {
+                // LEVEL 2 & 3: OPPOSITE RESULT (Martingale/Recovery Logic)
+                // If last result was SMALL, we bet BIG (Opposite)
+                nextPred = (lastResult === "BIG") ? "SMALL" : "BIG";
+            }
+
+            this.savedPrediction = nextPred;
+            this.savedOpps = (this.savedPrediction === "BIG" ? [0,1,2,3,4] : [5,6,7,8,9]).sort(()=>.5-Math.random()).slice(0,2);
+            
+            this.updateLevelUI();
+        }
+
+        document.getElementById('pID').innerText = "PERIOD: " + (BigInt(latest.issueNumber) + 1n);
+        const sigEl = document.getElementById('signal');
+        sigEl.innerText = this.savedPrediction;
+        sigEl.className = "signal-value " + (this.savedPrediction === "BIG" ? "signal-big" : "signal-small");
+        document.getElementById('pOpps').innerText = "OPP NUM: " + this.savedOpps.join(", ");
+
+      } catch(e) {}
+    }, 3000);
+  }
+
+  initDrag() {
+    const el = document.getElementById('overlay');
+    let x = 0, y = 0, startX, startY, active = false;
+    const start = (e) => {
+      if (e.target.closest('.telegram-btn') || e.target.closest('.history-panel') || e.target.tagName === 'BUTTON') return;
+      active = true;
+      const cX = e.type === "touchstart" ? e.touches[0].clientX : e.clientX;
+      const cY = e.type === "touchstart" ? e.touches[0].clientY : e.clientY;
+      startX = cX - x; startY = cY - y;
+    };
+    const move = (e) => {
+      if (!active) return;
+      const cX = e.type === "touchmove" ? e.touches[0].clientX : e.clientX;
+      const cY = e.type === "touchmove" ? e.touches[0].clientY : e.clientY;
+      x = cX - startX; y = cY - startY;
+      requestAnimationFrame(() => { el.style.transform = `translate3d(${x}px, ${y}px, 0)`; });
+    };
+    el.addEventListener("mousedown", start);
+    el.addEventListener("touchstart", start, {passive: false});
+    document.addEventListener("mousemove", move);
+    document.addEventListener("touchmove", move, {passive: false});
+    document.addEventListener("mouseup", () => active = false);
+    document.addEventListener("touchend", () => active = false);
+  }
+}
+
+const sddSystem = new SDDModzV18();
+function validateKey() { sddSystem.validateKey(); }
+function minimize() { document.getElementById('overlay').style.display='none'; document.getElementById('bubble').style.display='flex'; }
+function restore() { document.getElementById('overlay').style.display='block'; document.getElementById('bubble').style.display='none'; }
+</script>
+</body>
+</html>
